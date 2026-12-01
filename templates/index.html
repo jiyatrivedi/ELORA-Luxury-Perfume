@@ -318,7 +318,7 @@
               {{ p.notes_list }}
             </p>
 
-            <p class="card-price">${{ p.price | int }}</p>
+            <p class="card-price">₹{{ p.price | int }}</p>
 
             <div class="card-action-group">
               <button class="btn-card-add-bag btn-card-quick-add" id="quick-add-{{ p.id }}" aria-label="Add {{ p.name }} to bag">
