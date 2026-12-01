@@ -293,11 +293,11 @@
           </div>
           <div class="cart-summary-row">
             <span>Bag Subtotal</span>
-            <span id="summary-subtotal">$0</span>
+            <span id="summary-subtotal">₹0</span>
           </div>
           <div class="cart-summary-row" id="discount-row" style="display:none;color:#6ec98a;">
             <span id="discount-label">Privilege Discount</span>
-            <span id="discount-val">-$0</span>
+            <span id="discount-val">-₹0</span>
           </div>
           <div class="cart-summary-row">
             <span>White-Glove Shipping</span>
@@ -306,7 +306,7 @@
 
           <div class="cart-summary-row cart-summary-total">
             <span style="font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;">Estimated Total</span>
-            <span class="total-value" id="summary-total">$0</span>
+            <span class="total-value" id="summary-total">₹0</span>
           </div>
 
           <!-- Proceed to Checkout cleanly navigates to /checkout -->
@@ -366,7 +366,7 @@
 
     function formatPrice(amt) {
       var n = Number(amt);
-      return "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+      return "₹" + (Number.isInteger(n) ? n : n.toFixed(2));
     }
 
     function renderCart() {
