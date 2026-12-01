@@ -149,7 +149,7 @@
 
         <!-- Dynamic Price and Size selection -->
         <div class="pdp-price-row">
-          <span class="pdp-price-current" id="dynamic-price">${{ product.price | int }}</span>
+          <span class="pdp-price-current" id="dynamic-price">₹{{ product.price | int }}</span>
           <span class="pdp-volume-chip" id="dynamic-vol-label">100 ml / 3.4 fl oz</span>
         </div>
 
@@ -325,7 +325,7 @@
             <p class="card-category">{{ rp.category }}</p>
             <h3 class="card-name">{{ rp.name }}</h3>
             <p class="card-notes">{{ rp.notes_list }}</p>
-            <p class="card-price">${{ rp.price | int }}</p>
+            <p class="card-price">₹{{ rp.price | int }}</p>
             <a href="{{ url_for('product_detail', product_id=rp.id) }}" class="btn-discover" style="text-align:center;display:block;">
               Discover
             </a>
@@ -388,7 +388,7 @@
           var newPrice = parseInt(this.dataset.price, 10);
           if (!isNaN(newPrice)) {
             currentPrice = newPrice;
-            if (priceEl) priceEl.textContent = "$" + currentPrice;
+            if (priceEl) priceEl.textContent = "₹" + currentPrice;
           }
           if (volEl && this.dataset.vol) {
             volEl.textContent = this.dataset.vol;
@@ -401,7 +401,7 @@
           var newPrice = parseInt(this.dataset.price, 10);
           if (!isNaN(newPrice)) {
             currentPrice = newPrice;
-            if (priceEl) priceEl.textContent = "$" + currentPrice;
+            if (priceEl) priceEl.textContent = "₹" + currentPrice;
           }
           if (volEl && this.dataset.vol) {
             volEl.textContent = this.dataset.vol;
