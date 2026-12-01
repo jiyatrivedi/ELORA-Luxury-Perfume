@@ -35,11 +35,11 @@ def _build_html(order: dict, items: list) -> str:
           </td>
           <td style="padding:14px 20px;border-bottom:1px solid #1e1a18;
                      font-size:13px;color:#c9a96e;text-align:right;">
-            ${int(item['unit_price'])}
+            ₹{int(item['unit_price'])}
           </td>
           <td style="padding:14px 20px;border-bottom:1px solid #1e1a18;
                      font-size:13px;font-weight:600;color:#e8d5aa;text-align:right;">
-            ${int(item['subtotal'])}
+            ₹{int(item['subtotal'])}
           </td>
         </tr>"""
 
@@ -208,7 +208,7 @@ def _build_html(order: dict, items: list) -> str:
                         <td align="right"
                             style="font-family:'Georgia',serif;font-size:22px;
                                    font-weight:400;color:#c9a96e;">
-                          ${int(order['total'])}
+                          ₹{int(order['total'])}
                         </td>
                       </tr>
                     </table>
@@ -311,11 +311,11 @@ def _build_plain(order: dict, items: list) -> str:
     for item in items:
         lines.append(
             f"  {item['product_name']:<20} x{item['quantity']}  "
-            f"${int(item['unit_price'])} each = ${int(item['subtotal'])}"
+            f"₹{int(item['unit_price'])} each = ₹{int(item['subtotal'])}"
         )
     lines += [
         "-" * 40,
-        f"  ORDER TOTAL: ${int(order['total'])}",
+        f"  ORDER TOTAL: ₹{int(order['total'])}",
         "",
         "DELIVERY ADDRESS",
         "-" * 40,
