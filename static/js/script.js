@@ -491,7 +491,7 @@
     if (!card) return;
 
     var name = card.dataset.name;
-    var price = "$" + parseInt(card.dataset.price || 0, 10);
+    var price = "₹" + parseInt(card.dataset.price || 0, 10);
     var category = card.dataset.category || "Eau de Parfum";
     var tagline = card.dataset.tagline || "";
     var desc = card.dataset.description || "";
