@@ -399,7 +399,7 @@ def is_valid_pincode(pincode: str) -> bool:
 VALID_COUPONS = {
     "ELORA10": {"discount_percent": 10, "label": "10% VIP Atelier Discount"},
     "LUXURY20": {"discount_percent": 20, "label": "20% Exclusive Member Privilege"},
-    "SIGNATURE": {"discount_fixed": 30, "label": "$30 Signature Gift Credit"},
+    "SIGNATURE": {"discount_fixed": 30, "label": "₹30 Signature Gift Credit"},
 }
 
 
