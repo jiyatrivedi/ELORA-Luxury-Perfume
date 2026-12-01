@@ -292,9 +292,9 @@
                   </div>
                 </div>
               </td>
-              <td class="ci-price">${{ item.unit_price | int }}</td>
+              <td class="ci-price">₹{{ item.unit_price | int }}</td>
               <td class="ci-qty">{{ item.quantity }}</td>
-              <td class="ci-sub">${{ item.subtotal | int }}</td>
+              <td class="ci-sub">₹{{ item.subtotal | int }}</td>
             </tr>
             {% endfor %}
           </tbody>
@@ -304,13 +304,13 @@
         {% if order.discount and order.discount > 0 %}
         <div style="display:flex;justify-content:space-between;padding:0.75rem 1.8rem;color:#6ec98a;font-size:0.85rem;">
           <span>VIP Privilege Discount Applied</span>
-          <span>-${{ order.discount | int }}</span>
+          <span>-₹{{ order.discount | int }}</span>
         </div>
         {% endif %}
 
         <div class="confirm-total-row">
           <span class="confirm-total-label">Final Order Total</span>
-          <span class="confirm-total-value">${{ order.total | int }}</span>
+          <span class="confirm-total-value">₹{{ order.total | int }}</span>
         </div>
       </div>
 
