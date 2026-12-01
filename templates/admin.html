@@ -78,7 +78,7 @@
       <div class="admin-stats-grid">
         <div class="admin-stat-card">
           <span class="form-label">Total Gross Revenue</span>
-          <div class="admin-stat-val gold">${{ total_revenue | int }}</div>
+          <div class="admin-stat-val gold">₹{{ total_revenue | int }}</div>
         </div>
         <div class="admin-stat-card">
           <span class="form-label">Total Orders Handled</span>
@@ -135,7 +135,7 @@
                   <span style="font-size:0.7rem;color:var(--color-muted);">{{ o.email }} &bull; {{ o.phone }}</span>
                 </td>
                 <td class="table-num" style="color:var(--color-gold-light);font-size:0.95rem;">
-                  ${{ o.total | int }}
+                  ₹{{ o.total | int }}
                 </td>
                 <td style="font-size:0.75rem;color:var(--color-muted);">
                   {{ o.payment_method }}
@@ -219,7 +219,7 @@
                   {{ p.category }} &bull; {{ p.scent_family }}
                 </td>
                 <td class="table-num" style="color:var(--color-gold);">
-                  ${{ p.price | int }}
+                  ₹{{ p.price | int }}
                 </td>
                 <td class="table-num">
                   {% if p.stock < 20 %}
@@ -277,7 +277,7 @@
               </div>
 
               <div class="form-field">
-                <label class="form-label" for="new-price">Price ($ USD) *</label>
+                <label class="form-label" for="new-price">Price (₹ INR) *</label>
                 <input class="form-input" type="number" id="new-price" name="price" placeholder="195" step="1" required />
               </div>
 
