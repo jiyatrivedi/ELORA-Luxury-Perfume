@@ -171,19 +171,19 @@ http://127.0.0.1:5000
 During checkout or on the `/cart` page, test any of the following privilege codes:
 - **`ELORA10`** &mdash; 10% off entire order.
 - **`LUXURY20`** &mdash; 20% exclusive member discount.
-- **`SIGNATURE`** &mdash; $30 signature gift credit.
+- **`SIGNATURE`** &mdash; ₹30 signature gift credit.
 
 ---
 
 ## 🌹 The Signature Fragrances
 
-| Flacon | Scent Family | Concentration | Price (USD) | Signature Notes |
+| Flacon | Scent Family | Concentration | Price (INR) | Signature Notes |
 |---|---|---|---|---|
-| **ELORA NOIR** | Woody & Amber | Eau de Parfum (100ml) | $185 | Black Amber &bull; Dark Plum &bull; Smoked Birch |
-| **ELORA ÉCLAT** | Floral & Fresh | Eau de Parfum (100ml) | $165 | Bergamot &bull; Jasmine Sambac &bull; White Musk |
-| **ELORA VELVET** | Oriental & Spiced | Eau de Parfum (100ml) | $195 | Bulgarian Rose &bull; Golden Saffron &bull; Ambergris |
-| **ELORA OUD** | Deep Oud & Leather | Eau de Parfum (100ml) | $245 | Cambodian Agarwood &bull; Italian Leather &bull; Bourbon Vanilla |
-| **ELORA SOLARIS ROYALE** | Floral & Fresh | Eau de Parfum (100ml) | $225 | Neroli &bull; Solar Amber &bull; Golden Citrus |
+| **ELORA NOIR** | Woody & Amber | Eau de Parfum (100ml) | ₹185 | Black Amber &bull; Dark Plum &bull; Smoked Birch |
+| **ELORA ÉCLAT** | Floral & Fresh | Eau de Parfum (100ml) | ₹165 | Bergamot &bull; Jasmine Sambac &bull; White Musk |
+| **ELORA VELVET** | Oriental & Spiced | Eau de Parfum (100ml) | ₹195 | Bulgarian Rose &bull; Golden Saffron &bull; Ambergris |
+| **ELORA OUD** | Deep Oud & Leather | Eau de Parfum (100ml) | ₹245 | Cambodian Agarwood &bull; Italian Leather &bull; Bourbon Vanilla |
+| **ELORA SOLARIS ROYALE** | Floral & Fresh | Eau de Parfum (100ml) | ₹225 | Neroli &bull; Solar Amber &bull; Golden Citrus |
 
 ---
 
@@ -203,7 +203,7 @@ For bespoke fragrance consultation, white-glove order assistance, or private app
 |---|---|---|
 | `id` | TEXT PK | Slug identifier (e.g. `noir`, `oud`) |
 | `name` | TEXT | Fragrance name |
-| `price` | REAL | Price in USD |
+| `price` | REAL | Price in INR |
 | `image` | TEXT | Flacon image path |
 | `category` | TEXT | Concentration (e.g. `Eau de Parfum`) |
 | `scent_family` | TEXT | Scent family (e.g. `Woody & Amber`) |
