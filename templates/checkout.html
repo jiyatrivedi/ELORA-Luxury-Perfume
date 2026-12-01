@@ -376,11 +376,11 @@
             </div>
             <div class="summary-row">
               <span>Subtotal</span>
-              <span id="summary-subtotal-val">$0</span>
+              <span id="summary-subtotal-val">₹0</span>
             </div>
             <div class="summary-row" id="summary-discount-row" style="display:none;color:#6ec98a;">
               <span id="summary-discount-label">Privilege Discount</span>
-              <span id="summary-discount-val">-$0</span>
+              <span id="summary-discount-val">-₹0</span>
             </div>
             <div class="summary-row">
               <span>White-Glove Delivery</span>
@@ -388,7 +388,7 @@
             </div>
             <div class="summary-total-row">
               <span class="summary-total-label">Final Order Total</span>
-              <span class="summary-total-value" id="summary-grand-total">$0</span>
+              <span class="summary-total-value" id="summary-grand-total">₹0</span>
             </div>
           </div>
         </aside>
@@ -433,7 +433,7 @@
 
     function formatPrice(amt) {
       var n = Number(amt);
-      return "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+      return "₹" + (Number.isInteger(n) ? n : n.toFixed(2));
     }
 
     function renderSummary() {
