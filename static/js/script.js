@@ -37,22 +37,37 @@
   var bagToastMsg = document.getElementById("bag-toast-msg");
   var toastTimer = null;
 
-  function loadCart() {
+  function sanitizeCart(items) {
+    if (!Array.isArray(items)) return [];
+    return items.filter(function (item) {
+      return item && item.id && Number(item.qty) > 0;
+    });
+  }
+
+  function readCartFromStorage() {
     try {
       var stored = localStorage.getItem("elora_bag");
-      if (stored) {
-        cartItems = JSON.parse(stored) || [];
-      }
+      if (!stored) return [];
+      return sanitizeCart(JSON.parse(stored));
     } catch (e) {
-      cartItems = [];
+      return [];
     }
+  }
+
+  function loadCart() {
+    cartItems = readCartFromStorage();
+    saveCart();
     updateCartUI();
   }
 
   function saveCart() {
     try {
-      localStorage.setItem("elora_bag", JSON.stringify(cartItems));
-    } catch (e) {}
+      if (cartItems.length === 0) {
+        localStorage.removeItem("elora_bag");
+      } else {
+        localStorage.setItem("elora_bag", JSON.stringify(cartItems));
+      }
+    } catch (e) { }
   }
 
   function updateCartUI() {
@@ -60,16 +75,21 @@
       return sum + (Number(item.qty) || 0);
     }, 0);
 
-    if (cartCountBadge) {
-      cartCountBadge.textContent = total;
-      cartCountBadge.setAttribute("aria-label", total + " items in bag");
+    var badge = cartCountBadge || document.getElementById("cart-count");
+    if (badge) {
+      badge.textContent = total;
+      badge.setAttribute("aria-label", total + " items in bag");
       if (total > 0) {
-        cartCountBadge.classList.add("visible");
+        badge.classList.add("visible");
       } else {
-        cartCountBadge.classList.remove("visible");
+        badge.classList.remove("visible");
       }
     }
   }
+
+  window.eloraUpdateCartUI = function () {
+    loadCart();
+  };
 
   function animateCartIcon() {
     if (!cartBtn) return;
@@ -98,6 +118,7 @@
   }
 
   window.eloraAddToCart = function (productId, productName, qty) {
+    cartItems = readCartFromStorage();
     qty = Number(qty) || 1;
     var existing = null;
     for (var i = 0; i < cartItems.length; i++) {
@@ -118,6 +139,17 @@
   };
 
   loadCart();
+
+  // Keep navbar badge synced on browser back/forward navigation (bfcache) and across tabs
+  window.addEventListener("pageshow", function () {
+    loadCart();
+  });
+
+  window.addEventListener("storage", function (e) {
+    if (!e || e.key === "elora_bag" || e.key === null) {
+      loadCart();
+    }
+  });
 
   /* =============================================
      3. NAVBAR & SCROLL BEHAVIOR
